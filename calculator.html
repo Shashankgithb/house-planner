@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Calculator - House Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .nav-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #f8f9fa;
+        }
+
+        .nav-link.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .calculator-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .page-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-info h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-info p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="index.html" class="nav-logo">🏠 House Planner</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="calculator.html" class="nav-link active">Calculator</a>
+            <a href="designer.html" class="nav-link">Design Studio</a>
+        </div>
+    </nav>
+
+    <div class="calculator-container">
+        <div class="page-info">
+            <h1>📐 Construction Calculator</h1>
+            <p>Calculate exact material requirements and costs for your construction project</p>
+        </div>
+
+        <!-- Construction Calculator Section -->
+        <section id="calculator" class="section">
+            <h2>Material Calculation</h2>
+            
+            <div class="calculator-container">
+                <div class="input-group">
+                    <label for="area">Total Built-up Area (sq. ft.):</label>
+                    <input type="number" id="area" placeholder="Enter area in square feet" min="1">
+                </div>
+                
+                <div class="input-group">
+                    <label for="floors">Number of Floors:</label>
+                    <select id="floors">
+                        <option value="1">1 Floor</option>
+                        <option value="2">2 Floors</option>
+                        <option value="3">3 Floors</option>
+                        <option value="4">4 Floors</option>
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="quality">Construction Quality:</label>
+                    <select id="quality">
+                        <option value="economy">Economy</option>
+                        <option value="standard" selected>Standard</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="soilType">Soil Type:</label>
+                    <select id="soilType">
+                        <option value="soft">Soft Clay (75 kN/m²)</option>
+                        <option value="medium" selected>Medium Soil (150 kN/m²)</option>
+                        <option value="hard">Hard Soil/Rock (300 kN/m²)</option>
+                    </select>
+                </div>
+                
+                <button class="calculate-btn" onclick="calculateMaterials()">Calculate Materials</button>
+                
+                <div id="results" class="results-container">
+                    <h3>📊 Estimated Materials Required:</h3>
+                    <div id="material-list" class="materials-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Design Section -->
+        <section class="section" style="background: #f8f9fa; text-align: center;">
+            <h3>Want to create a detailed design?</h3>
+            <p>Use our Design Studio to create floor plans and get more accurate calculations.</p>
+            <a href="designer.html" class="btn-primary" style="display: inline-block; margin-top: 1rem;">
+                🎨 Open Design Studio
+            </a>
+        </section>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="calculator.js"></script>
+</body>
+</html>

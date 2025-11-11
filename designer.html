@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Studio - House Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .nav-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background: #f8f9fa;
+        }
+
+        .nav-link.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .designer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-info h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-info p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+        }
+
+        /* Floor Selector Styles */
+        .floor-selector {
+            margin: 10px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+
+        .floor-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .floor-info {
+            margin-left: auto;
+            font-size: 0.9em;
+            color: #666;
+            font-weight: bold;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+
+        .floor-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .floor-btn:hover {
+            background: #2980b9;
+        }
+
+        .floor-btn.add {
+            background: #27ae60;
+        }
+
+        .floor-btn.add:hover {
+            background: #219a52;
+        }
+
+        .floor-btn.remove {
+            background: #e74c3c;
+        }
+
+        .floor-btn.remove:hover {
+            background: #c0392b;
+        }
+
+        #floorSelect {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="index.html" class="nav-logo">🏠 House Planner</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="calculator.html" class="nav-link">Calculator</a>
+            <a href="designer.html" class="nav-link active">Design Studio</a>
+        </div>
+    </nav>
+
+    <!-- Add this to designer.html after the toolbar div -->
+    <div class="template-bar" style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+        <span class="tool-label">Quick Templates:</span>
+        <button class="template-btn" onclick="loadTemplate('1bhk')">🏠 1 BHK</button>
+        <button class="template-btn" onclick="loadTemplate('2bhk')">🏠 2 BHK</button>
+        <button class="template-btn" onclick="loadTemplate('empty')">📄 Empty</button>
+    </div>
+
+    <div class="designer-container">
+        <div class="page-info">
+            <h1>🎨 Design Studio</h1>
+            <p>Create detailed floor plans with walls, furniture, electrical, and plumbing systems</p>
+        </div>
+
+        <!-- Floor Selector -->
+        <div class="floor-selector">
+            <div class="floor-controls">
+                <label style="font-weight: bold; color: #2c3e50;">🏢 Floor:</label>
+                <select id="floorSelect" onchange="changeFloor(parseInt(this.value))">
+                    <option value="1">Ground Floor</option>
+                    <option value="2">First Floor</option>
+                    <option value="3">Second Floor</option>
+                    <option value="4">Third Floor</option>
+                </select>
+                
+                <button class="floor-btn add" onclick="addNewFloor()" title="Add New Floor">
+                    ➕ Add Floor
+                </button>
+                
+                <button class="floor-btn remove" onclick="removeCurrentFloor()" title="Remove Current Floor">
+                    ➖ Remove Floor
+                </button>
+                
+                <span class="floor-info" id="floorInfo">
+                    Ground Floor • 0 objects
+                </span>
+            </div>
+        </div>
+
+        <!-- Design Studio Section -->
+        <section id="designer" class="section">
+            <h2>Floor Plan Designer</h2>
+            
+            <!-- Replace the existing toolbar in designer.html -->
+            <div class="enhanced-toolbar">
+                <!-- Tool Categories with Collapsible Sections -->
+                <div class="tool-category">
+                    <div class="category-header" onclick="toggleCategory('structure')">
+                        🏗️ Structure Tools
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-tools" id="structure-tools">
+                        <button class="tool-btn active" onclick="setTool('wall')" data-tool="wall" title="Draw Walls">
+                            <i class="fas fa-grip-lines"></i>
+                            <span>Wall</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('door')" data-tool="door" title="Add Door">
+                            <i class="fas fa-door-open"></i>
+                            <span>Door</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('window')" data-tool="window" title="Add Window">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Window</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('select')" data-tool="select" title="Select Objects">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <span>Select</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <div class="category-header" onclick="toggleCategory('furniture')">
+                        🛋️ Furniture
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-tools" id="furniture-tools">
+                        <button class="tool-btn" onclick="setTool('bed')" data-tool="bed" title="Add Bed">
+                            <i class="fas fa-bed"></i>
+                            <span>Bed</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('sofa')" data-tool="sofa" title="Add Sofa">
+                            <i class="fas fa-couch"></i>
+                            <span>Sofa</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('table')" data-tool="table" title="Add Table">
+                            <i class="fas fa-table"></i>
+                            <span>Table</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('kitchen')" data-tool="kitchen" title="Add Kitchen">
+                            <i class="fas fa-utensils"></i>
+                            <span>Kitchen</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <div class="category-header" onclick="toggleCategory('electrical')">
+                        ⚡ Electrical
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-tools" id="electrical-tools">
+                        <button class="tool-btn" onclick="setTool('socket')" data-tool="socket" title="Power Socket">
+                            <i class="fas fa-plug"></i>
+                            <span>Socket</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('switch')" data-tool="switch" title="Light Switch">
+                            <i class="fas fa-toggle-on"></i>
+                            <span>Switch</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('light')" data-tool="light" title="Light Fixture">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Light</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('fan')" data-tool="fan" title="Ceiling Fan">
+                            <i class="fas fa-fan"></i>
+                            <span>Fan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tool-category">
+                    <div class="category-header" onclick="toggleCategory('plumbing')">
+                        🚿 Plumbing
+                        <span class="category-arrow">▼</span>
+                    </div>
+                    <div class="category-tools" id="plumbing-tools">
+                        <button class="tool-btn" onclick="setTool('sink')" data-tool="sink" title="Sink">
+                            <i class="fas fa-faucet"></i>
+                            <span>Sink</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('toilet')" data-tool="toilet" title="Toilet">
+                            <i class="fas fa-toilet"></i>
+                            <span>Toilet</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('shower')" data-tool="shower" title="Shower">
+                            <i class="fas fa-shower"></i>
+                            <span>Shower</span>
+                        </button>
+                        <button class="tool-btn" onclick="setTool('pipe')" data-tool="pipe" title="Pipe">
+                            <i class="fas fa-pipe"></i>
+                            <span>Pipe</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="design-area">
+                <div class="canvas-container">
+                    <canvas 
+                        id="designCanvas" 
+                        width="1000" 
+                        height="600">
+                    </canvas>
+                </div>
+                
+                <div class="status-panel">
+                    <h4>Design Info</h4>
+                    <div class="status-item">
+                        <span>Selected Tool:</span>
+                        <strong id="currentTool">Wall</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Current Floor:</span>
+                        <strong id="currentFloorDisplay">Ground Floor</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Total Area:</span>
+                        <strong id="totalArea">0</strong> sq. ft.
+                    </div>
+                    <div class="status-item">
+                        <span>Rooms Detected:</span>
+                        <strong id="roomCount">0</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Objects:</span>
+                        <strong id="objectCount">0</strong>
+                    </div>
+                    <div class="status-item">
+                        <span>Soil Type:</span>
+                        <strong id="soilTypeDisplay">Medium</strong>
+                    </div>
+                    
+                    <div class="tool-group" style="margin-top: 1rem;">
+                        <button class="action-btn" onclick="clearCanvas()">🗑️ Clear Floor</button>
+                        <button class="action-btn" onclick="saveDesign()">💾 Save Design</button>
+                        <button class="action-btn" onclick="loadDesign()">📂 Load Design</button>
+                        <button class="action-btn primary" onclick="showDesignSummary()">📊 View Summary</button>
+                        <button class="action-btn primary" onclick="sendToCalculator()">🧮 Calculate Cost</button>
+                    </div>
+
+                    <div class="instructions">
+                        <h5>How to Use:</h5>
+                        <ul>
+                            <li>Select floor from dropdown above</li>
+                            <li>Draw walls to create rooms</li>
+                            <li>Add doors, windows, furniture</li>
+                            <li>Design electrical & plumbing</li>
+                            <li>Save multi-floor designs</li>
+                            <li>Calculate material costs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Calculator Section -->
+        <section class="section" style="background: #f8f9fa; text-align: center;">
+            <h3>Ready to calculate costs?</h3>
+            <p>Send your multi-floor design to the calculator for accurate material estimates.</p>
+            <button onclick="sendToCalculator()" class="btn-primary" style="display: inline-block; margin-top: 1rem;">
+                📐 Calculate Construction Cost
+            </button>
+        </section>
+    </div>
+
+    <footer>
+        <p>Built with ❤️ using HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script src="designer.js"></script>
+</body>
+</html>
